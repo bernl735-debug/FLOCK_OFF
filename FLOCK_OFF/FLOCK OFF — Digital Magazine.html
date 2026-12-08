@@ -18,10 +18,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Archivo',
 .red{color:var(--red)}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:#fff;border-bottom:2px solid #000}
 nav a{color:#000;text-decoration:none;font:400 28px 'Anton',Impact,sans-serif;text-transform:uppercase}
-nav span a{margin-left:20px;font-size:20px;letter-spacing:.06em}
 nav a:hover{color:var(--red)}
 .brand{display:flex;flex-direction:row-reverse;align-items:center;gap:0}
 .brand img{width:auto;height:68px;object-fit:contain}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:20px;letter-spacing:.06em}
+.menu-toggle{display:none}
 .hero{position:relative;padding:5vw 5vw 6vw;min-height:88vh;display:flex;flex-direction:column;justify-content:center}
 .hero h2{font-size:clamp(34px,8vw,120px)}
 .hero h2+h2{font-size:clamp(34px,8vw,120px)}
@@ -65,33 +67,39 @@ body.reading #home{display:none}body.reading #reader{display:block}
 .pn a:hover{color:var(--red)}
 @media (max-width:600px){
  html{scroll-padding-top:110px}
+ body{font-size:18px;line-height:1.7}
  .d{line-height:1}
  nav{flex-wrap:wrap;gap:6px 12px;padding:10px 5vw}
- nav a{font-size:23px}
- nav>span{display:flex;flex:1 0 100%;justify-content:space-between;gap:10px}
- nav span a{margin:0;padding:8px 0;font-size:16px}
+ nav a{font-size:25px}
+ .brand span{display:none}
  .brand img{height:44px}
+ .menu-toggle{display:flex;width:48px;height:48px;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px;border:2px solid #000;background:transparent;cursor:pointer}
+ .menu-toggle span{display:block;width:26px;height:2px;background:#000}
+ .nav-links{display:none;flex:1 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:8px}
+ nav.menu-open .nav-links{display:flex}
+ .nav-links a{margin:0;padding:12px 4px;border-top:1px solid #ccc;font-size:18px}
  .hero{min-height:80vh;padding:48px 6vw}
- .hero h2,.hero h2+h2{font-size:clamp(32px,9vw,44px)}
- .tag{margin-top:18px;font-size:clamp(23px,7vw,32px)}
- .hero p{margin-top:22px;font-size:16px}
+ .hero h2,.hero h2+h2{font-size:clamp(38px,11vw,56px)}
+ .tag{margin-top:18px;font-size:clamp(25px,8vw,36px)}
+ .hero p{margin-top:22px;font-size:18px;line-height:1.7}
  .hero .btn{min-height:48px;padding:12px 20px}
  section{padding:48px 6vw}
- .issue h2{font-size:clamp(42px,12vw,64px)}
+ .issue h2{font-size:clamp(44px,13vw,68px)}
  .row{grid-template-columns:34px minmax(0,1fr);gap:12px;padding:20px 0}
  .row>div{min-width:0}
- .row h3{font-size:clamp(25px,7.5vw,36px);overflow-wrap:anywhere}
- .row small{font-size:14px}
+ .row h3{font-size:clamp(27px,8vw,38px);overflow-wrap:anywhere}
+ .row small{font-size:16px;line-height:1.6}
  .row .go{display:none}
- .about p{font-size:18px}
+ .about p{font-size:20px;line-height:1.6}
  form{flex-direction:column;align-items:stretch}
  input{width:100%;min-height:48px;flex:1 1 auto}
  form .btn{width:100%;min-height:48px}
- footer{padding:24px 6vw;flex-direction:column;align-items:flex-start}
+ footer{padding:24px 6vw;flex-direction:column;align-items:flex-start;font-size:14px;line-height:1.6}
  .art{padding:32px 6vw 24px}
- .art h1{font-size:clamp(38px,11vw,58px);line-height:.96;overflow-wrap:anywhere}
- .dek{font-size:clamp(18px,5vw,22px);border-left-width:4px;padding-left:14px;margin-bottom:24px}
- .note{font-size:12px}
+ .art h1{font-size:clamp(40px,12vw,64px);line-height:1;overflow-wrap:anywhere}
+ .art p{font-size:18px;line-height:1.75}
+ .dek{font-size:clamp(20px,5.5vw,24px);line-height:1.5;border-left-width:4px;padding-left:14px;margin-bottom:24px}
+ .note{font-size:14px;line-height:1.6}
  .pn{flex-direction:column;align-items:stretch;padding:0 6vw 48px;gap:20px}
  .pn a{padding:8px 0;font-size:18px;overflow-wrap:anywhere}
  #trk{display:none}
@@ -100,7 +108,7 @@ body.reading #home{display:none}body.reading #reader{display:block}
 </head>
 <body>
 <div id="prog"></div><div id="trk"><i>TRACKING · ID 0417</i></div>
-<nav><a class="brand" href="#top"><img src="../Black_ey@4x.png" alt=""><span>FLOCKOFF</span></a><span><a href="#issue">Issue 01</a><a href="#about">About</a><a href="#join">Subscribe</a></span></nav>
+<nav><a class="brand" href="#top"><img src="../Black_ey@4x.png" alt=""><span>FLOCKOFF</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button><div class="nav-links" id="primary-nav"><a href="#issue">Issue 01</a><a href="#about">About</a><a href="#join">Subscribe</a></div></nav>
 
 <main id="home">
 <div class="hero" id="top">
@@ -146,6 +154,12 @@ var A=[
 ];
 var $=function(i){return document.getElementById(i)};
 $("list").innerHTML=A.map(function(a,i){return '<a class="row" href="#article-'+(i+1)+'"><span class="n">0'+(i+1)+'</span><div><h3 class="d">'+a.t+'</h3><small>'+a.d+'</small></div><span class="go">Read →</span></a>'}).join("");
+
+var navBar=document.querySelector("nav"),menuToggle=$("menu-toggle"),navLinks=$("primary-nav");
+function setMenuOpen(open){navBar.classList.toggle("menu-open",open);menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu")}
+menuToggle.addEventListener("click",function(){setMenuOpen(menuToggle.getAttribute("aria-expanded")!=="true")});
+navLinks.addEventListener("click",function(e){if(e.target.closest("a"))setMenuOpen(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){setMenuOpen(false);menuToggle.focus()}});
 
 var phrase="STALK . ATTACK . KIDNAP",tw=$("tw"),typed=0;
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){tw.textContent=phrase}
