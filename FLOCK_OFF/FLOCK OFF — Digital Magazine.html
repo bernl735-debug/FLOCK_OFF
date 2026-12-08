@@ -73,8 +73,8 @@ body.reading #home{display:none}body.reading #reader{display:block}
  nav a{font-size:25px}
  .brand{display:flex;grid-column:2;justify-self:center}
  .brand img{height:44px}
- .menu-toggle{display:grid;grid-column:3;justify-self:end;width:52px;height:52px;place-items:center;padding:3px;border:2px solid #000;background:#fff;cursor:pointer}
- .menu-toggle img{display:block;width:auto;height:42px;max-width:100%;object-fit:contain}
+ .menu-toggle{display:flex;grid-column:3;justify-self:end;width:52px;height:52px;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:3px;border:2px solid #000;background:#fff;cursor:pointer}
+ .menu-toggle span{display:block;width:26px;height:2px;background:#000}
  .menu-toggle:focus-visible{outline:2px solid #000;outline-offset:2px}
  .nav-links{display:none;grid-column:1/-1;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:8px}
  nav.menu-open .nav-links{display:flex}
@@ -109,7 +109,7 @@ body.reading #home{display:none}body.reading #reader{display:block}
 </head>
 <body>
 <div id="prog"></div><div id="trk"><i>TRACKING · ID 0417</i></div>
-<nav><a class="brand" href="#top"><img src="../Black_ey@4x.png" alt=""><span>FLOCKOFF</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><img src="../Black_ey@4x.png" alt="" aria-hidden="true"></button><div class="nav-links" id="primary-nav"><a href="#issue">Issue 01</a><a href="#about">About</a><a href="#join">Subscribe</a></div></nav>
+<nav><a class="brand" href="#top"><img src="../Black_ey@4x.png" alt=""><span>FLOCKOFF</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button><div class="nav-links" id="primary-nav"><a href="#issue">Issue 01</a><a href="#about">About</a><a href="#join">Subscribe</a></div></nav>
 
 <main id="home">
 <div class="hero" id="top">
