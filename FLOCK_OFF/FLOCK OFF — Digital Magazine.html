@@ -57,9 +57,14 @@ body.reading #home{display:none}body.reading #reader{display:block}
 #prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:5px;background:var(--red);width:0;z-index:9}
 .art{max-width:760px;margin:0 auto;padding:6vw 5vw 4vw}
 .art h1{font-size:clamp(52px,11vw,130px);margin:10px 0 24px}
+.title-row{display:flex;align-items:flex-end;gap:24px;margin:10px 0 24px}
+.title-row h1{margin:0}
+.cj-title-image{width:clamp(150px,24vw,220px);height:clamp(150px,24vw,220px);object-fit:cover;flex:0 0 auto;border:2px solid var(--red)}
 .dek{font-size:clamp(20px,2.6vw,28px);line-height:1.4;font-weight:600;border-left:6px solid var(--red);padding-left:18px;margin:0 0 30px}
 .art p{margin:0 0 1.2em}
 .art p:first-of-type::first-letter{font:400 4.6em/.8 'Anton',Impact,sans-serif;float:left;padding:.08em .1em 0 0;color:var(--red)}
+.speaker-label{color:var(--red);font-weight:600}
+.interview-start{clear:both;display:block;margin:0;padding-top:3em}
 .pq{font:400 clamp(34px,6vw,60px)/.95 'Anton',Impact,sans-serif;text-transform:uppercase;margin:1.2em 0;color:var(--red)}
 .note{font-size:13px;color:var(--mute);border:1px dashed var(--mute);padding:8px 12px;margin-bottom:26px}
 .pn{display:flex;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:0 5vw 8vw}
@@ -98,6 +103,8 @@ body.reading #home{display:none}body.reading #reader{display:block}
  footer{padding:24px 6vw;flex-direction:column;align-items:flex-start;font-size:14px;line-height:1.6}
  .art{padding:32px 6vw 24px}
  .art h1{font-size:clamp(40px,12vw,64px);line-height:1;overflow-wrap:anywhere}
+ .title-row{gap:12px;align-items:center}
+ .cj-title-image{width:110px;height:110px}
  .art p{font-size:18px;line-height:1.75}
  .dek{font-size:clamp(20px,5.5vw,24px);line-height:1.5;border-left-width:4px;padding-left:14px;margin-bottom:24px}
  .note{font-size:14px;line-height:1.6}
@@ -218,7 +225,35 @@ var A=[
 "They are embedded in the infrastructure of modern governance, normalized through technology and bureaucracy. The question now is not just how to resist these practices, but how to dismantle a system that has made hostility its default mode."
 ],q:"THE POWER COMES FROM THE PEOPLE"},
 {t:"#What_The_Flock",d:"Social media and surveillance",b:["Placeholder copy. Introduce the people who record, report and verify, and why their footage matters.","Add practical guidance here, reviewed by a legal or security expert before publishing.","Finish on a person, not a policy."],q:"Look back."},
-{t:"TELL US MORE",d:"Interview with CJ!",b:["Placeholder copy. This slot suits a short explainer or checklist written with an immigration attorney or legal aid group.","Keep it scannable, and add local hotline numbers and translated versions when you have them.","Always include the date it was last reviewed."],q:"Ask. Document. Call."},
+{t:"TELL US MORE",d:"Interview with CJ!",placeholder:false,b:[
+"Q. Tell me about yourself.",
+"CJ: My name is CJ. I’m a youth organizer from Rockland County. I organize events across the district. I’ve been organizing since I was 15. I also produce podcasts and social media posts.",
+"Q. As a young advocate, can you share a little about your journey and what motivated you to take this step?",
+"CJ: I like to say my journey started when I first heard about politics and how everything worked in 2016, leading up to that election. Members of the Bernie Sanders campaign came to my door and actually gave me a sticker. When I was six, that felt like the biggest thing ever. Since then, I remember crying when Trump won that election. At least from what my mom told me, I was upset because he seemed very mean. I feel that’s kind of remained the status until today. After that, I became active in politics, or I first started paying attention to politics when I was 10. After the Black Lives Matter movement really kicked off at that point.",
+"Between that and handling COVID, I felt the need for a change. Then Biden won the election, and I stopped paying attention to politics because I believed a Democrat had won. I figured everything was fixed now that it wasn’t Trump, but it wasn’t quite like that. I’d say, but it was definitely better than what we have now.",
+"In January, there were student-led anti-ICE protests happening in Nyack, a couple blocks away from where we’re meeting. I went to the first one, then to the second one, and then I was one of the few people at the third one. I ended up going to New King’s Day, where I walked like halfway across the bridge and met with organizers from Westchester.",
+"I also met the co-founder of a youth organizing group I founded called Cohort Z. Since then, we’ve held many events over the summer. Our goal is to get more young people involved in politics.",
+"Q. How has growing up in a diverse community shaped your identity and perception of the world?",
+"CJ: I actually think that growing up in a diverse community was definitely a big factor in me being more left-leaning. I’ve spent my whole life around people of color.",
+"I’ve also seen what Nyack has taught me, especially in history class in late middle school. They really went into the good, the bad, and also really into the ugly of American history. And even in high school at P Tech, they’ve gone into that a lot as well. Growing up in a diverse community helped me notice the injustices in America, especially since its founding. It’s definitely caused me to make more efforts.",
+"Q. Given the 2025 proposal to escalate ICE’s daily arrests to 3,000 people and implement recruitment bonuses of up to $50,000, what does this reveal about the direction of immigration enforcement in the U.S.?",
+"CJ: I think that, especially after the 2025 proposal, it’s gone off the rails, in the sense that now ICE agents have been given a quota. It’s gotten to the point where they’ve been, like, picking up people who look to be Hispanic, regardless of their status.",
+"Authorities have been picking them up off the streets and deporting them, even if they are citizens born here.",
+"It’s crazy that some ICE recruitment bonuses are higher than a teacher’s yearly salary. Teachers should not earn less than ICE agents. They’ve also been severely undertrained, and we’ve seen this, after the murders of Renee Good and Alex Pretti.",
+"We have untrained ICE agents with a violent history, making terrible decisions, killing people, shooting people, etc. It’s gotten to a point where we need to change. ICE activity has been prioritized over issues that actually matter. So, as I said, ICE got off the rails in the last two years.",
+"Q: What are your thoughts on ICE’s current procedures? If you were in charge of creating enforcement regulations, what approach would you take, and what would guide your decisions?",
+"CJ: We need to abolish it and rebuild it from the ground up, especially since ICE was formed in 2003 as a response to 9/11. ICE was created out of fear of people from foreign countries. We need to advocate for regulations and get rid of the masks. They need to wear actual uniforms so that they’re easily identified. They need body cameras, and I think that they should be held to the same standards that police officers are held. I don’t think they should be allowed to be above the bar or regarded as above the law. We need to get rid of ICE.",
+"Q: The first time I came across your social media, I saw you asking NY-17 congressional candidates about their plans for surveillance technology. What makes this issue significant to you right now?",
+"CJ: Flock cameras have become a nationwide issue. They are a large, What’s the word? That impedes our privacy way too much, to the point that they can track the make and model of your car and license plate. They have facial recognition on them, and in some cases, specifically with Flock cameras and not other ALDRs, they can connect to your Bluetooth devices.",
+"Flock cameras have been seen to repeatedly make mistakes with vehicles. There was a case where it read an X on someone’s license plate as a Y, and because of that, it registered their car as a stolen vehicle. This man, who had done nothing, had guns drawn on him and was surrounded by police when he did nothing.",
+"As far as the response within New York 17, Representative Lawler kind of dodged my question. He really just jargoned the question in the sense that he made it really hard to understand what he was talking about. He used a lot of technical terms, and he didn’t talk about ALPRs, which are AI license plate readers, which are flock cameras. He actually talked about normal LPRs, which are just normal license plate readers. As a result, he referenced normal LPRs solving a crime instead of actually talking about the issue with ALPRs. So I think that we should honestly go back to using normal LPRs. ALPRs just have way too much room to make mistakes and seem like a large violation of our rights.",
+"Additionally, how has your own experience with surveillance shaped your perspective? Why do you think this is an issue people should be more knowledgeable about?",
+"CJ: I haven’t had a direct negative experience with surveillance. I was at a Flock camera protest in January a few months ago, and I think that just seeing how many Flock cameras and ALPRs are present in Rockland County, it’s like really, like, it’s astounding. There are over 100 LPRs in the county.",
+"People should be more knowledgeable about them because they’re literally like taking our information and sending it to like government organizations, unlike normal LPRs, which would capture your license plate, hold on to it for a very short period of time, and then remove it from the system.",
+"With ALPRs, your information just stays on their system, and they use it internally. A lot of the information isn’t used correctly. There have been repeated cases of police officers stalking ex-girlfriends and ex-wives. A woman in Texas had like 80,000 Flock cameras utilized to track her down because she had an abortion, which is insane to me. People should be more knowledgeable about this because it’s a direct violation of our privacy.",
+"Q: How does social media influence the way people talk about and perceive surveillance?",
+"CJ: The large influence that social media has is that I think it’s a great way to educate people on what’s happening. Social media shouldn’t just be for posting silly prank videos or the whole Apple Pay drama with Target. We should utilize social media more to actually make a change and promote messages more useful to people around us. I’ve seen a lot of this, especially with Flock cameras: people post videos of themselves destroying the cameras or educating others about what they do and the issues with them. Those are like good ways to utilize social media for this issue, and it’s definitely worked in the past few years."
+],q:"Ask. Document. Call."},
 {t:"CALL FOR ACTION",d:"What people are doing and how you can help",b:["Placeholder copy. Trace the data we leave through ordinary routines, from location records to online activity, and explain how separate details can reveal a bigger picture.","Show who collects this information, how it is shared, and what safeguards or limits apply. Use verifiable examples and sources.","Close with steps readers can take to learn what information is collected about them and how to ask questions."],q:"Every trace tells a story."}
 ];
 var $=function(i){return document.getElementById(i)};
@@ -245,12 +280,23 @@ function route(){
   var i=+m[1]-1,a=A[i];document.body.classList.add("reading");
   var note=a.placeholder===false?"":'<div class="note">Placeholder copy</div>';
   var quote=a.placeholder===false?'<div class="pq">'+a.q+'</div>':'';
-  $("art").innerHTML='<div class="lab">Issue 01 · Story 0'+(i+1)+' of 0'+A.length+'</div><h1 class="d">'+a.t+'</h1><p class="dek">'+a.d+'</p>'+note+'<p>'+a.b.join('</p><p>')+'</p>'+quote;
+  var body=a.b.map(function(text,index){
+   var label=text.match(/^((?:Q(?:[:.]?)|CJ:))\s*/);
+   if(label){
+    var rest=text.slice(label[0].length);
+    var className=index===0?"interview-start":"";
+    return '<p'+(className?' class="'+className+'"':'')+'><span class="speaker-label">'+label[1]+'</span> '+rest+'</p>';
+   }
+   return "<p>"+text+"</p>";
+  }).join("");
+  document.body.classList.toggle("interview",i===3);
+  var heading=i===3?'<div class="title-row"><h1 class="d">'+a.t+'</h1><img class="cj-title-image" src="../CJ2.png" alt="CJ"></div>':'<h1 class="d">'+a.t+'</h1>';
+  $("art").innerHTML='<div class="lab">Issue 01 · Story 0'+(i+1)+' of 0'+A.length+'</div>'+heading+'<p class="dek">'+a.d+'</p>'+note+body+quote;
   var p=$("prev"),n=$("next");
   p.textContent=i?"← "+A[i-1].t:"← All stories";p.href=i?"#article-"+i:"#issue";
   n.textContent=i<A.length-1?A[i+1].t+" →":"All stories →";n.href=i<A.length-1?"#article-"+(i+2):"#issue";
   scrollTo(0,0);
- }else{document.body.classList.remove("reading")}
+ }else{document.body.classList.remove("reading");document.body.classList.remove("interview")}
  prog();
 }
 function prog(){var d=document.documentElement,s=d.scrollHeight-innerHeight;$("prog").style.width=(document.body.classList.contains("reading")&&s>0?scrollY/s*100:0)+"%"}
