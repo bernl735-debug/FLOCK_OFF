@@ -31,6 +31,8 @@ nav a:hover{color:var(--red)}
 .hero-viewfinder{position:absolute;width:64px;height:64px;border:5px solid var(--red);opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.7);transition:opacity .22s ease,transform .32s ease}
 .hero-viewfinder.is-visible{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
 .hero-title-circle text{fill:var(--ink);font:400 46px 'Anton',Impact,'Arial Narrow',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hero-title-circle tspan{fill:var(--ink);color:var(--ink);font-weight:400}
+.hero-title-circle .keyword-highlight,.hero-title-circle .keyword-highlight:hover{opacity:1;color:var(--ink);fill:var(--ink);font-weight:400;transition:none}
 @keyframes circle-title{to{transform:rotate(360deg)}}
 .circle-action{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-decoration:none}
 .circle-read-more{min-width:190px;padding:18px 24px;border:3px solid var(--red);border-radius:0;background:var(--red);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:400 clamp(28px,3vw,42px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
@@ -68,10 +70,12 @@ section{padding:7vw 5vw;border-top:2px solid var(--line)}
 .row-preview-image{position:absolute;top:50%;right:180px;width:200px;height:200px;object-fit:cover;border:2px solid var(--red);opacity:0;pointer-events:none;transform:translateY(-50%) scale(.92);transition:opacity .2s ease,transform .2s ease}
 .row-has-image:hover .row-preview-image,.row-has-image:focus-visible .row-preview-image{opacity:1;transform:translateY(-50%) scale(1)}
 .row-collage{position:absolute;inset:0;z-index:1;pointer-events:none}
-.row-collage img{position:absolute;width:clamp(64px,7vw,92px);height:clamp(64px,7vw,92px);object-fit:cover;border:5px solid var(--red);opacity:0;transform:scale(.82);transition:opacity .2s ease,transform .28s ease}
-.row-collage img.is-visible{opacity:1;transform:scale(1.08)}
+.article-collage{position:relative;width:100%;height:clamp(230px,40vw,400px);margin:30px 0;overflow:hidden;border:2px solid var(--ink);background:#f3f3f3;pointer-events:none}
+.row-collage img,.article-collage img{position:absolute;width:clamp(64px,7vw,92px);height:clamp(64px,7vw,92px);object-fit:cover;border:5px solid var(--red);opacity:0;transform:scale(.82);transition:opacity .2s ease,transform .28s ease}
+.article-collage img{width:clamp(80px,13vw,140px);height:clamp(80px,13vw,140px)}
+.row-collage img.is-visible,.article-collage img.is-visible{opacity:1;transform:scale(1.08)}
 .row-flock>div{position:relative;z-index:2}
-@media (prefers-reduced-motion:reduce){.row-collage img{transition:none}.row-flock:hover .row-collage img,.row-flock:focus-visible .row-collage img{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.row-collage img,.article-collage img{transition:none}.row-flock:hover .row-collage img,.row-flock:focus-visible .row-collage img,.article-collage img{opacity:1;transform:none}}
 .about p{max-width:36em;font-size:clamp(18px,2.2vw,26px);line-height:1.45}
 #about-copy{position:relative}
 #about-copy.is-typing #about-copy-full{visibility:hidden}
@@ -130,6 +134,9 @@ body.reading #home{display:none}body.reading #reader{display:block}
  .row-flock .row-collage{position:relative;grid-column:2;inset:auto;height:68px;margin-top:8px}
  .row-flock .row-collage img{width:clamp(44px,15vw,58px);height:clamp(44px,15vw,58px);border-width:4px}
  .row-flock .row-collage img.is-visible{transform:scale(1.02)}
+ .article-collage{height:clamp(220px,70vw,300px);margin:24px 0}
+ .article-collage img{width:clamp(50px,18vw,72px);height:clamp(50px,18vw,72px);border-width:4px}
+ .article-collage img.is-visible{transform:scale(1.02)}
  @media (prefers-reduced-motion:reduce){.row-flock .row-collage img{opacity:1;transform:none}}
  .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
  .issue h2,.about h2{font-size:clamp(44px,13vw,68px)}
@@ -261,7 +268,7 @@ var A=[
 "The progression from physical raids to digital tracking reflects a deliberate shift in tactics, one that mirrors the evolution of authoritarian regimes like the KGB and the Brownshirts. But unlike those historical examples, ICE’s operations are not confined to the shadows.",
 "They are embedded in the infrastructure of modern governance, normalized through technology and bureaucracy. The question now is not just how to resist these practices, but how to dismantle a system that has made hostility its default mode."
 ],q:"THE POWER COMES FROM THE PEOPLE"},
-{t:"#What_The_Flock",d:"Social media and surveillance",image:"../WhatTheFlock_website.jpeg",imageAlt:"What The Flock social media post",b:["Placeholder copy. Introduce the people who record, report and verify, and why their footage matters.","Add practical guidance here, reviewed by a legal or security expert before publishing.","Finish on a person, not a policy."],q:"Look back."},
+{t:"#What_The_Flock",d:"Social media and surveillance",image:"../WhatTheFlock_website.jpeg",imageAlt:"What The Flock social media post",placeholder:false,b:[],q:"Look back."},
 {t:"TELL US MORE",d:"Interview with CJ!",image:"../CJ2.png",imageAlt:"CJ",placeholder:false,b:[
 "Q. Tell me about yourself.",
 "CJ: My name is CJ. I’m a youth organizer from Rockland County. I organize events across the district. I’ve been organizing since I was 15. I also produce podcasts and social media posts.",
@@ -330,7 +337,7 @@ function highlightTerms(root){
  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
   acceptNode:function(node){
    var parent=node.parentElement;
-   if(!parent||parent.closest("script,style,svg,.keyword-highlight"))return NodeFilter.FILTER_REJECT;
+   if(!parent||parent.closest("script,style,svg,.keyword-highlight,h1,h2,h3,.title-row"))return NodeFilter.FILTER_REJECT;
    return /\b(?:ICE|surveillance)\b/i.test(node.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
   }
  });
@@ -381,40 +388,45 @@ viewfinders.forEach(function(marker){
  })();
 });
 
-var flockRow=document.querySelector(".row-flock");
-if(flockRow){
- var collage=flockRow.querySelector(".row-collage"),collageTiles=collage.querySelectorAll("img"),collageTimers=[],collageActive=false;
- function positionCollageTile(tile,index){
-  var slotWidth=collage.clientWidth/collageTiles.length;
+function initializeCollage(collage,hoverTarget,autoStart){
+ var tiles=collage.querySelectorAll("img"),timers=[],active=false;
+ function positionTile(tile,index){
+  var slotWidth=collage.clientWidth/tiles.length;
   tile.style.left=(index*slotWidth+Math.random()*Math.max(0,slotWidth-tile.offsetWidth))+"px";
   tile.style.top=Math.random()*Math.max(0,collage.clientHeight-tile.offsetHeight)+"px";
  }
- function flashCollageTile(tile,index){
-  if(!collageActive)return;
-  positionCollageTile(tile,index);
+ function flashTile(tile,index){
+  if(!active)return;
+  positionTile(tile,index);
   tile.classList.add("is-visible");
-  collageTimers[index]=setTimeout(function(){
+  timers[index]=setTimeout(function(){
    tile.classList.remove("is-visible");
-   collageTimers[index]=setTimeout(function(){flashCollageTile(tile,index)},250+Math.random()*500);
+   timers[index]=setTimeout(function(){flashTile(tile,index)},250+Math.random()*500);
   },350+Math.random()*650);
  }
- function startCollage(){
-  if(reduceMotion||collageActive)return;
-  collageActive=true;
-  collageTiles.forEach(flashCollageTile);
+ function start(){
+  if(reduceMotion||active)return;
+  active=true;
+  tiles.forEach(flashTile);
  }
- function stopCollage(){
-  collageActive=false;
-  collageTimers.forEach(clearTimeout);
-  collageTiles.forEach(function(tile){tile.classList.remove("is-visible")});
+ function stop(){
+  active=false;
+  timers.forEach(clearTimeout);
+  tiles.forEach(function(tile){tile.classList.remove("is-visible")});
  }
- collageTiles.forEach(positionCollageTile);
- flockRow.addEventListener("pointerenter",startCollage);
- flockRow.addEventListener("pointerleave",stopCollage);
- flockRow.addEventListener("focusin",startCollage);
- flockRow.addEventListener("focusout",function(event){if(!flockRow.contains(event.relatedTarget))stopCollage()});
- if(matchMedia("(max-width:600px)").matches)startCollage();
+ tiles.forEach(positionTile);
+ if(hoverTarget){
+  hoverTarget.addEventListener("pointerenter",start);
+  hoverTarget.addEventListener("pointerleave",stop);
+  hoverTarget.addEventListener("focusin",start);
+  hoverTarget.addEventListener("focusout",function(event){if(!hoverTarget.contains(event.relatedTarget))stop()});
+ }
+ if(autoStart||(hoverTarget&&matchMedia("(max-width:600px)").matches))start();
+ return stop;
 }
+var flockRow=document.querySelector(".row-flock");
+if(flockRow)initializeCollage(flockRow.querySelector(".row-collage"),flockRow,false);
+var stopArticleCollage=null;
 
 var aboutCopy=$("about-copy"),aboutFull=$("about-copy-full"),aboutTyped=$("about-copy-typed");
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -444,12 +456,13 @@ document.addEventListener("pointermove",function(e){mv(e.clientX,e.clientY)});
 mv(innerWidth*.6,innerHeight*.4);
 
 function route(){
+ if(stopArticleCollage){stopArticleCollage();stopArticleCollage=null}
  var h=location.hash,m=/^#article-(\d)$/.exec(h);
  if(m&&A[m[1]-1]){
   var i=+m[1]-1,a=A[i];document.body.classList.add("reading");
   var note=a.placeholder===false?"":'<div class="note">Placeholder copy</div>';
   var quote=a.placeholder===false?'<div class="pq">'+a.q+'</div>':'';
-  var body=a.b.map(function(text,index){
+  var body=i===2?'<div class="article-collage" role="img" aria-label="Animated collage of all chapter images">'+collageImages.map(function(image){return '<img src="'+image.image+'" alt="">'}).join("")+'</div>':a.b.map(function(text,index){
    var label=text.match(/^((?:Q(?:[:.]?)|CJ:))\s*/);
    if(label){
     var rest=text.slice(label[0].length);
@@ -462,6 +475,8 @@ function route(){
   var heading=a.image?'<div class="title-row"><h1 class="d">'+a.t+'</h1><img class="article-title-image" src="'+a.image+'" alt="'+a.imageAlt+'"></div>':'<h1 class="d">'+a.t+'</h1>';
   $("art").innerHTML='<div class="lab">Issue 01 · Story 0'+(i+1)+' of 0'+A.length+'</div>'+heading+'<p class="dek">'+a.d+'</p>'+note+body+quote;
   highlightTerms($("art"));
+  var articleCollage=$("art").querySelector(".article-collage");
+  if(articleCollage)stopArticleCollage=initializeCollage(articleCollage,null,true);
   var p=$("prev"),n=$("next");
   p.textContent=i?"← "+A[i-1].t:"← All stories";p.href=i?"#article-"+i:"#issue";
   n.textContent=i<A.length-1?A[i+1].t+" →":"All stories →";n.href=i<A.length-1?"#article-"+(i+2):"#issue";
