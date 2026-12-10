@@ -127,8 +127,9 @@ body.reading #home{display:none}body.reading #reader{display:block}
  .row-preview-image{position:static;width:60px;height:60px;opacity:1;transform:none}
  .row-has-image:hover .row-preview-image,.row-has-image:focus-visible .row-preview-image{opacity:1;transform:none}
  .row-flock{grid-template-columns:34px minmax(0,1fr)}
- .row-flock .row-collage{position:relative;grid-column:2;inset:auto;height:52px;margin-top:8px}
- .row-flock .row-collage img{width:48px;height:48px;border-width:4px}
+ .row-flock .row-collage{position:relative;grid-column:2;inset:auto;height:68px;margin-top:8px}
+ .row-flock .row-collage img{width:clamp(44px,15vw,58px);height:clamp(44px,15vw,58px);border-width:4px}
+ .row-flock .row-collage img.is-visible{transform:scale(1.02)}
  @media (prefers-reduced-motion:reduce){.row-flock .row-collage img{opacity:1;transform:none}}
  .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
  .issue h2,.about h2{font-size:clamp(44px,13vw,68px)}
