@@ -16,15 +16,27 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Archivo',Arial,sans-serif;overflow-x:hidden}
 .d{font-family:'Anton',Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-weight:400;line-height:.88;margin:0;letter-spacing:-.01em}
 .red{color:var(--red)}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:#fff;border-bottom:2px solid #000}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:center;align-items:center;padding:14px 5vw;background:#fff;border-bottom:2px solid #000}
 nav a{color:#000;text-decoration:none;font:400 28px 'Anton',Impact,sans-serif;text-transform:uppercase}
 nav a:hover{color:var(--red)}
-.brand{display:flex;flex-direction:row-reverse;align-items:center;gap:0}
+.brand{display:flex;flex-direction:row-reverse;align-items:center;gap:1px}
 .brand img{width:auto;height:68px;object-fit:contain}
-.nav-links{display:flex;align-items:center;gap:20px}
-.nav-links a{font-size:20px;letter-spacing:.06em}
-.menu-toggle{display:none}
-.hero{position:relative;padding:5vw 5vw 6vw;min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+.brand span{display:block}
+.hero{position:relative;padding:5vw 5vw 6vw;min-height:88vh;display:flex;align-items:center;justify-content:center}
+.hero-title-circle{position:relative;width:min(78vh,720px);aspect-ratio:1;display:grid;place-items:center}
+.hero-title-circle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-title-circle .circle-text{transform-origin:center;animation:circle-title 24s linear infinite}
+.hero-viewfinder{position:absolute;width:64px;height:64px;border:5px solid var(--red);opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.7);transition:opacity .22s ease,transform .32s ease}
+.hero-viewfinder.is-visible{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+.hero-title-circle text{fill:var(--ink);font:400 46px 'Anton',Impact,'Arial Narrow',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+@keyframes circle-title{to{transform:rotate(360deg)}}
+.circle-action{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.circle-read-more{min-width:190px;padding:18px 24px;border:3px solid var(--red);border-radius:0;background:var(--red);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:400 clamp(28px,3vw,42px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.circle-click-me{margin-top:12px;color:var(--ink);font:400 clamp(18px,2vw,24px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.circle-action:hover .circle-read-more,.circle-action:focus-visible .circle-read-more{background:var(--ink);border-color:var(--ink)}
+.circle-action:hover .circle-click-me,.circle-action:focus-visible .circle-click-me{color:var(--ink)}
+.circle-action:focus-visible{outline:3px solid var(--ink);outline-offset:8px}
+@media (prefers-reduced-motion:reduce){.hero-title-circle .circle-text{animation:none}.hero-viewfinder{transition:none;transform:translate(-50%,-50%) scale(1)}}
 .hero h2{font-size:clamp(34px,8vw,120px)}
 .hero h2+h2{font-size:clamp(34px,8vw,120px)}
 .tag{margin-top:2vw;font:400 clamp(22px,4.4vw,64px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:var(--red);min-height:1em}
@@ -34,24 +46,30 @@ nav a:hover{color:var(--red)}
 .hero p{max-width:34em;margin:28px 0 0;color:var(--mute)}
 .btn{display:inline-block;margin-top:22px;padding:14px 26px;background:var(--red);color:#fff;border:0;font:400 20px 'Anton',Impact,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;letter-spacing:.04em}
 .btn:hover{background:var(--ink);color:var(--bg)}
-#trk{position:fixed;left:0;top:0;width:64px;height:64px;border:2px solid var(--red);pointer-events:none;z-index:4;transform:translate(-100px,-100px)}
+#trk{position:fixed;left:0;top:0;width:64px;height:64px;border:5px solid var(--red);pointer-events:none;z-index:4;transform:translate(-100px,-100px)}
 #trk i{position:absolute;left:100%;top:-22px;margin-left:6px;font:normal 11px/1 'Archivo',sans-serif;letter-spacing:.12em;background:var(--red);color:#fff;padding:4px 6px;white-space:nowrap}
 section{padding:7vw 5vw;border-top:2px solid var(--line)}
 .lab{font:600 13px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
-.issue h2{font-size:clamp(54px,12vw,170px)}
+.issue h2,.about h2{font-size:clamp(54px,12vw,170px)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.about h2,.about p{margin:0}
+.about h2{color:var(--red)}
 .list{margin-top:4vw;border-top:2px solid var(--line)}
-.row{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-bottom:2px solid var(--line);color:inherit;text-decoration:none;cursor:pointer}
+.row{position:relative;display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-bottom:2px solid var(--line);color:inherit;text-decoration:none;cursor:pointer}
 .row .n{font:400 22px 'Anton',Impact,sans-serif;color:var(--red)}
 .row h3{font-size:clamp(30px,5.4vw,76px)}
 .row small{display:block;margin-top:8px;font-size:15px;color:var(--mute);max-width:40em;text-transform:none;font-family:'Archivo',sans-serif;letter-spacing:0;line-height:1.45}
 .row .go{font:400 15px 'Anton',Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .row:hover{background:var(--ink);color:var(--bg);padding-left:14px;padding-right:14px}
 .row:hover small{color:var(--bg)}
+.row-has-image:hover,.row-has-image:focus-visible{z-index:2}
+.row-preview-image{position:absolute;top:50%;right:180px;width:200px;height:200px;object-fit:cover;border:2px solid var(--red);opacity:0;pointer-events:none;transform:translateY(-50%) scale(.92);transition:opacity .2s ease,transform .2s ease}
+.row-has-image:hover .row-preview-image,.row-has-image:focus-visible .row-preview-image{opacity:1;transform:translateY(-50%) scale(1)}
 .about p{max-width:36em;font-size:clamp(18px,2.2vw,26px);line-height:1.45}
-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-input{flex:1 1 240px;padding:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit}
-.ok{margin-top:12px;color:var(--red);font-weight:600;min-height:1.5em}
-footer{padding:28px 5vw;border-top:2px solid var(--line);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#about-copy{position:relative}
+#about-copy.is-typing #about-copy-full{visibility:hidden}
+#about-copy.is-typing #about-copy-typed{position:absolute;inset:0;display:block}
+#about-copy.is-typing #about-copy-typed::after{content:"_";animation:blink 1s steps(1) infinite}
 #reader{display:none;min-height:100vh}
 body.reading #home{display:none}body.reading #reader{display:block}
 #prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:5px;background:var(--red);width:0;z-index:9}
@@ -59,7 +77,7 @@ body.reading #home{display:none}body.reading #reader{display:block}
 .art h1{font-size:clamp(52px,11vw,130px);margin:10px 0 24px}
 .title-row{display:flex;align-items:flex-end;gap:24px;margin:10px 0 24px}
 .title-row h1{margin:0}
-.cj-title-image{width:clamp(150px,24vw,220px);height:clamp(150px,24vw,220px);object-fit:cover;flex:0 0 auto;border:2px solid var(--red)}
+.article-title-image{width:clamp(150px,24vw,220px);height:clamp(150px,24vw,220px);object-fit:cover;flex:0 0 auto;border:2px solid var(--red)}
 .dek{font-size:clamp(20px,2.6vw,28px);line-height:1.4;font-weight:600;border-left:6px solid var(--red);padding-left:18px;margin:0 0 30px}
 .art p{margin:0 0 1.2em}
 .art p:first-of-type::first-letter{font:400 4.6em/.8 'Anton',Impact,sans-serif;float:left;padding:.08em .1em 0 0;color:var(--red)}
@@ -76,17 +94,16 @@ body.reading #home{display:none}body.reading #reader{display:block}
  html{scroll-padding-top:110px}
  body{font-size:18px;line-height:1.7}
  .d{line-height:1}
- nav{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 12px;padding:10px 5vw}
+ nav{display:flex;justify-content:center;padding:10px 5vw}
  nav a{font-size:25px}
- .brand{display:flex;grid-column:2;justify-self:center}
+ .brand{display:flex}
  .brand img{height:44px}
- .menu-toggle{display:flex;grid-column:3;justify-self:end;width:52px;height:52px;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:3px;border:2px solid #000;background:#fff;cursor:pointer}
- .menu-toggle span{display:block;width:26px;height:2px;background:#000}
- .menu-toggle:focus-visible{outline:2px solid #000;outline-offset:2px}
- .nav-links{display:none;grid-column:1/-1;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:8px}
- nav.menu-open .nav-links{display:flex}
- .nav-links a{margin:0;padding:12px 4px;border-top:1px solid #ccc;font-size:18px}
  .hero{min-height:80vh;padding:48px 6vw}
+ .hero-title-circle{width:min(88vw,480px)}
+ .hero-viewfinder{width:44px;height:44px}
+ .hero-title-circle text{font-size:38px}
+ .circle-read-more{min-width:150px;padding:14px 18px;font-size:28px}
+ .circle-click-me{margin-top:9px;font-size:18px}
  .hero h2,.hero h2+h2{font-size:clamp(38px,11vw,56px)}
  .tag{margin-top:18px;font-size:clamp(25px,8vw,36px)}
  .hero p{margin-top:22px;font-size:18px;line-height:1.7}
@@ -98,16 +115,18 @@ body.reading #home{display:none}body.reading #reader{display:block}
  .row h3{font-size:clamp(27px,8vw,38px);overflow-wrap:anywhere}
  .row small{font-size:16px;line-height:1.6}
  .row .go{display:none}
+ .row-has-image{grid-template-columns:34px minmax(0,1fr) 60px;align-items:center}
+ .row-has-image h3{font-size:clamp(22px,7vw,32px)}
+ .row-preview-image{position:static;width:60px;height:60px;opacity:1;transform:none}
+ .row-has-image:hover .row-preview-image,.row-has-image:focus-visible .row-preview-image{opacity:1;transform:none}
+ .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .issue h2,.about h2{font-size:clamp(44px,13vw,68px)}
  .about p{font-size:20px;line-height:1.6}
- form{flex-direction:column;align-items:stretch}
- input{width:100%;min-height:48px;flex:1 1 auto}
- form .btn{width:100%;min-height:48px}
- footer{padding:24px 6vw;flex-direction:column;align-items:flex-start;font-size:14px;line-height:1.6}
  .art{padding:32px 6vw 24px}
  .art h1{font-size:clamp(40px,12vw,64px);line-height:1;overflow-wrap:anywhere}
  .title-row{gap:12px;align-items:center}
  .title-row h1{font-size:clamp(34px,10vw,52px)}
- .cj-title-image{width:88px;height:88px;transform:translateY(8px)}
+ .article-title-image{width:88px;height:88px;transform:translateY(8px)}
  .art p{font-size:18px;line-height:1.75;overflow-wrap:anywhere}
  .art p:first-of-type::first-letter{font-size:3.8em;padding:.05em .08em 0 0}
  .art .dek + p{margin-top:1.5em}
@@ -122,14 +141,22 @@ body.reading #home{display:none}body.reading #reader{display:block}
 </head>
 <body>
 <div id="prog"></div><div id="trk"><i>TRACKING · ID 0417</i></div>
-<nav><a class="brand" href="#top"><img src="../Black_ey@4x.png" alt=""><span>FLOCKOFF</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button><div class="nav-links" id="primary-nav"><a href="#issue">Issue 01</a><a href="#about">About</a></div></nav>
+<nav><a class="brand" href="#top" aria-label="FLOCKOFF home"><img src="../Black_ey@4x.png" alt=""><span>FLOCKOFF</span></a></nav>
 
 <main id="home">
 <div class="hero" id="top">
-<h2 class="d">ICE enforcement</h2><h2 class="d">through surveillance</h2>
-<div class="tag"><span id="tw" class="cur"></span></div>
-<p>A publication about immigration enforcement through surveillance.</p>
-<a class="btn" href="#issue">Read Issue 01</a>
+<div class="hero-title-circle" aria-label="ICE enforcement through surveillance">
+ <svg viewBox="0 0 420 420" role="img" aria-label="ICE enforcement through surveillance">
+  <defs><path id="hero-circle-path" d="M210,210 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
+  <g class="circle-text"><text><textPath href="#hero-circle-path" startOffset="0%">ICE ENFORCEMENT THROUGH SURVEILLANCE · ICE ENFORCEMENT THROUGH SURVEILLANCE · </textPath></text></g>
+ </svg>
+ <span class="hero-viewfinder" data-side="left" aria-hidden="true"></span>
+ <span class="hero-viewfinder" data-side="right" aria-hidden="true"></span>
+  <a class="circle-action" href="#issue">
+   <span class="circle-read-more">Read More</span>
+   <span class="circle-click-me">Scroll Down</span>
+  </a>
+</div>
 </div>
 
 <section class="issue" id="issue">
@@ -139,16 +166,10 @@ body.reading #home{display:none}body.reading #reader{display:block}
 </section>
 
 <section class="about" id="about">
-<div class="lab">About</div>
-<p>FLOCKOFF is meant to educate and inform the influence of survelliance technology on ICE enforcement. Read, learn and share the information with your community. <span class="red">Knowledge is power.</span></p>
+<h2 class="d">About</h2>
+<p id="about-copy"><span id="about-copy-full">FLOCKOFF is meant to educate and inform the influence of survelliance technology on ICE enforcement. Read, learn and share the information with your community. <strong class="red">Knowledge is power.</strong></span><span id="about-copy-typed" aria-hidden="true"></span></p>
 </section>
 
-<section id="join">
-<div class="lab">Stay in the loop</div>
-<h2 class="d" style="font-size:clamp(44px,9vw,120px)">Get the next issue</h2>
-<form id="f"><input type="email" id="em" placeholder="your@email.com" aria-label="Email address" required><button class="btn" style="margin:0">Subscribe</button></form>
-<div class="ok" id="ok" role="status"></div>
-</section>
 </main>
 
 <main id="reader">
@@ -156,11 +177,9 @@ body.reading #home{display:none}body.reading #reader{display:block}
 <div class="pn"><a id="prev"></a><a id="next"></a></div>
 </main>
 
-<footer><span>FLOCK OFF · Issue 01</span><span>All article text is placeholder copy. Replace it with your own.</span></footer>
-
 <script>
 var A=[
-{t:"TECHNOFACISM",d:"What is it? How does it look like? Should we worry?",placeholder:false,b:[
+{t:"TECHNOFACISM",d:"What is it? How does it look like? Should we worry?",image:"../MobileForitfy_website.jpg",imageAlt:"Mobile Fortify in use",placeholder:false,b:[
 "Have you ever spotted a small, black rectangular device mounted on a utility pole about 8 to 15 feet high, often topped with a solar panel? If so, you’ve encountered Flock, a surveillance system that’s quietly spreading across communities.",
 "The word “FLOCK” immediately evokes a feeling of: “You’re being watched, whether we like it or not.” Whether this technology is new to you or you’re already familiar with it, one thing is undeniable: surveillance technology is advancing at an alarming pace, and the time to act is now.",
 "At its core, surveillance technology is a tool designed to track and monitor our digital and physical lives. From the apps on our phones to facial recognition systems that log our every movement. While it’s often framed as a “safety measure” and can be beneficial when used ethically, the lack of strong regulations has sparked serious concerns about privacy violations and data breaches.",
@@ -201,7 +220,7 @@ var A=[
 "Even though the purpose of this app is to identify undocumented individuals with deportation orders, users can also collect information about individuals regardless of citizenship or immigration status.",
 "Even if the photo doesn’t provide a match, CBP stores new photographs and fingerprints captured by this app for up to 15 years, regardless of their status."
 ],q:"KNOWLEDGE IS POWER"},
-{t:"LIBERTY AND JUSTICE FOR ALL",d:"Civil rights,historical events,authoritarian regimes and more",placeholder:false,b:[
+{t:"LIBERTY AND JUSTICE FOR ALL",d:"Civil rights,historical events,authoritarian regimes and more",image:"../civilRights_Website.jpg",imageAlt:"Civil rights demonstrators",placeholder:false,b:[
 "History is essential to understanding why things are the way they are today, especially in an era where the government prioritizes capital and control over regulations and human rights. U.S. history, from the civil rights movement to the rise of mass surveillance, reveals how struggles for equality have shaped laws, institutions, and social norms.",
 "These struggles continue to impact our daily lives, reminding us that the fight for justice never ends.",
 "But what happens when those in power lack regulations? When authority is unchecked, the consequences are brutal, dehumanizing, and often erased from public memory.",
@@ -230,8 +249,8 @@ var A=[
 "The progression from physical raids to digital tracking reflects a deliberate shift in tactics, one that mirrors the evolution of authoritarian regimes like the KGB and the Brownshirts. But unlike those historical examples, ICE’s operations are not confined to the shadows.",
 "They are embedded in the infrastructure of modern governance, normalized through technology and bureaucracy. The question now is not just how to resist these practices, but how to dismantle a system that has made hostility its default mode."
 ],q:"THE POWER COMES FROM THE PEOPLE"},
-{t:"#What_The_Flock",d:"Social media and surveillance",b:["Placeholder copy. Introduce the people who record, report and verify, and why their footage matters.","Add practical guidance here, reviewed by a legal or security expert before publishing.","Finish on a person, not a policy."],q:"Look back."},
-{t:"TELL US MORE",d:"Interview with CJ!",placeholder:false,b:[
+{t:"#What_The_Flock",d:"Social media and surveillance",image:"../WhatTheFlock_website.jpeg",imageAlt:"What The Flock social media post",b:["Placeholder copy. Introduce the people who record, report and verify, and why their footage matters.","Add practical guidance here, reviewed by a legal or security expert before publishing.","Finish on a person, not a policy."],q:"Look back."},
+{t:"TELL US MORE",d:"Interview with CJ!",image:"../CJ2.png",imageAlt:"CJ",placeholder:false,b:[
 "Q. Tell me about yourself.",
 "CJ: My name is CJ. I’m a youth organizer from Rockland County. I organize events across the district. I’ve been organizing since I was 15. I also produce podcasts and social media posts.",
 "Q. As a young advocate, can you share a little about your journey and what motivated you to take this step?",
@@ -295,17 +314,49 @@ var A=[
 ],q:"Every trace tells a story."}
 ];
 var $=function(i){return document.getElementById(i)};
-$("list").innerHTML=A.map(function(a,i){return '<a class="row" href="#article-'+(i+1)+'"><span class="n">0'+(i+1)+'</span><div><h3 class="d">'+a.t+'</h3><small>'+a.d+'</small></div><span class="go">Read →</span></a>'}).join("");
+$("list").innerHTML=A.map(function(a,i){var previewImage=a.image?'<img class="row-preview-image" src="'+a.image+'" alt="">':"";return '<a class="row'+(a.image?' row-has-image':'')+'" href="#article-'+(i+1)+'"><span class="n">0'+(i+1)+'</span><div><h3 class="d">'+a.t+'</h3><small>'+a.d+'</small></div>'+previewImage+'<span class="go">Read →</span></a>'}).join("");
 
-var navBar=document.querySelector("nav"),menuToggle=$("menu-toggle"),navLinks=$("primary-nav");
-function setMenuOpen(open){navBar.classList.toggle("menu-open",open);menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu")}
-menuToggle.addEventListener("click",function(){setMenuOpen(menuToggle.getAttribute("aria-expanded")!=="true")});
-navLinks.addEventListener("click",function(e){if(e.target.closest("a"))setMenuOpen(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){setMenuOpen(false);menuToggle.focus()}});
+var viewfinders=document.querySelectorAll(".hero-viewfinder"),reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function moveViewfinder(marker){
+ var angle=(marker.dataset.side==="left"?Math.PI/2:-Math.PI/2)+Math.random()*Math.PI;
+ marker.style.left=(50+45*Math.cos(angle))+"%";
+ marker.style.top=(50+45*Math.sin(angle))+"%";
+}
+viewfinders.forEach(function(marker){
+ moveViewfinder(marker);
+ if(reduceMotion){marker.classList.add("is-visible");return}
+ (function flashViewfinder(){
+  setTimeout(function(){
+   moveViewfinder(marker);
+   marker.classList.add("is-visible");
+   setTimeout(function(){
+    marker.classList.remove("is-visible");
+    flashViewfinder();
+   },350+Math.random()*800);
+  },300+Math.random()*1300);
+ })();
+});
 
-var phrase="STALK . ATTACK . KIDNAP",tw=$("tw"),typed=0;
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){tw.textContent=phrase}
-else{(function type(){tw.textContent=phrase.slice(0,++typed);if(typed<phrase.length)setTimeout(type,100)})()}
+var aboutCopy=$("about-copy"),aboutFull=$("about-copy-full"),aboutTyped=$("about-copy-typed");
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ var aboutObserver=new IntersectionObserver(function(entries){
+  if(entries[0].isIntersecting){
+   aboutObserver.disconnect();
+   aboutCopy.classList.add("is-typing");
+   var text=aboutFull.textContent,emphasis="Knowledge is power.",regularText=text.slice(0,-emphasis.length),index=0,emphasisIndex=0,boldText;
+   (function typeAbout(){
+    if(index<regularText.length){
+     aboutTyped.textContent=regularText.slice(0,++index);
+    }else{
+     if(!boldText){boldText=document.createElement("strong");boldText.className="red";aboutTyped.appendChild(boldText)}
+     boldText.textContent=emphasis.slice(0,++emphasisIndex);
+    }
+    if(index<regularText.length||emphasisIndex<emphasis.length)setTimeout(typeAbout,25);
+   })();
+  }
+ },{threshold:.2});
+ aboutObserver.observe(aboutCopy);
+}
 
 var trk=$("trk"),tx=0,ty=0;
 function mv(x,y){trk.style.transform="translate("+(x-32)+"px,"+(y-32)+"px)"}
@@ -328,7 +379,7 @@ function route(){
    return "<p>"+text+"</p>";
   }).join("");
   document.body.classList.toggle("interview",i===3);
-  var heading=i===3?'<div class="title-row"><h1 class="d">'+a.t+'</h1><img class="cj-title-image" src="../CJ2.png" alt="CJ"></div>':'<h1 class="d">'+a.t+'</h1>';
+  var heading=a.image?'<div class="title-row"><h1 class="d">'+a.t+'</h1><img class="article-title-image" src="'+a.image+'" alt="'+a.imageAlt+'"></div>':'<h1 class="d">'+a.t+'</h1>';
   $("art").innerHTML='<div class="lab">Issue 01 · Story 0'+(i+1)+' of 0'+A.length+'</div>'+heading+'<p class="dek">'+a.d+'</p>'+note+body+quote;
   var p=$("prev"),n=$("next");
   p.textContent=i?"← "+A[i-1].t:"← All stories";p.href=i?"#article-"+i:"#issue";
@@ -339,7 +390,6 @@ function route(){
 }
 function prog(){var d=document.documentElement,s=d.scrollHeight-innerHeight;$("prog").style.width=(document.body.classList.contains("reading")&&s>0?scrollY/s*100:0)+"%"}
 addEventListener("hashchange",route);addEventListener("scroll",prog);route();
-$("f").addEventListener("submit",function(e){e.preventDefault();$("ok").textContent="Thanks. This demo form does not store emails yet.";$("em").value=""});
 </script>
 </body>
 </html>
