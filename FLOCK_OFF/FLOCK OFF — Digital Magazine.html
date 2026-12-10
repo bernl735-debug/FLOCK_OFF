@@ -16,6 +16,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Archivo',Arial,sans-serif;overflow-x:hidden}
 .d{font-family:'Anton',Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-weight:400;line-height:.88;margin:0;letter-spacing:-.01em}
 .red{color:var(--red)}
+.keyword-highlight{color:var(--red);fill:var(--red);font-weight:700;transition:opacity .2s ease}
+.keyword-highlight:hover{opacity:0}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:center;align-items:center;padding:14px 5vw;background:#fff;border-bottom:2px solid #000}
 nav a{color:#000;text-decoration:none;font:400 28px 'Anton',Impact,sans-serif;text-transform:uppercase}
 nav a:hover{color:var(--red)}
@@ -148,7 +150,7 @@ body.reading #home{display:none}body.reading #reader{display:block}
 <div class="hero-title-circle" aria-label="ICE enforcement through surveillance">
  <svg viewBox="0 0 420 420" role="img" aria-label="ICE enforcement through surveillance">
   <defs><path id="hero-circle-path" d="M210,210 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
-  <g class="circle-text"><text><textPath href="#hero-circle-path" startOffset="0%">ICE ENFORCEMENT THROUGH SURVEILLANCE · ICE ENFORCEMENT THROUGH SURVEILLANCE · </textPath></text></g>
+  <g class="circle-text"><text><textPath href="#hero-circle-path" startOffset="0%"><tspan class="keyword-highlight">ICE</tspan> ENFORCEMENT THROUGH <tspan class="keyword-highlight">SURVEILLANCE</tspan> · <tspan class="keyword-highlight">ICE</tspan> ENFORCEMENT THROUGH <tspan class="keyword-highlight">SURVEILLANCE</tspan> · </textPath></text></g>
  </svg>
  <span class="hero-viewfinder" data-side="left" aria-hidden="true"></span>
  <span class="hero-viewfinder" data-side="right" aria-hidden="true"></span>
@@ -314,7 +316,32 @@ var A=[
 ],q:"Every trace tells a story."}
 ];
 var $=function(i){return document.getElementById(i)};
+function highlightTerms(root){
+ var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+  acceptNode:function(node){
+   var parent=node.parentElement;
+   if(!parent||parent.closest("script,style,svg,.keyword-highlight"))return NodeFilter.FILTER_REJECT;
+   return /\b(?:ICE|surveillance)\b/i.test(node.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+  }
+ });
+ var nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(node){
+  var text=node.nodeValue,pattern=/\b(ICE|surveillance)\b/gi,last=0,match,fragment=document.createDocumentFragment();
+  while((match=pattern.exec(text))){
+   if(match.index>last)fragment.appendChild(document.createTextNode(text.slice(last,match.index)));
+   var highlight=document.createElement("span");
+   highlight.className="keyword-highlight";
+   highlight.textContent=match[0];
+   fragment.appendChild(highlight);
+   last=pattern.lastIndex;
+  }
+  if(last<text.length)fragment.appendChild(document.createTextNode(text.slice(last)));
+  node.parentNode.replaceChild(fragment,node);
+ });
+}
 $("list").innerHTML=A.map(function(a,i){var previewImage=a.image?'<img class="row-preview-image" src="'+a.image+'" alt="">':"";return '<a class="row'+(a.image?' row-has-image':'')+'" href="#article-'+(i+1)+'"><span class="n">0'+(i+1)+'</span><div><h3 class="d">'+a.t+'</h3><small>'+a.d+'</small></div>'+previewImage+'<span class="go">Read →</span></a>'}).join("");
+highlightTerms(document.body);
 
 var viewfinders=document.querySelectorAll(".hero-viewfinder"),reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function moveViewfinder(marker){
@@ -352,6 +379,7 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduc
      boldText.textContent=emphasis.slice(0,++emphasisIndex);
     }
     if(index<regularText.length||emphasisIndex<emphasis.length)setTimeout(typeAbout,25);
+    else highlightTerms(aboutTyped);
    })();
   }
  },{threshold:.2});
@@ -381,6 +409,7 @@ function route(){
   document.body.classList.toggle("interview",i===3);
   var heading=a.image?'<div class="title-row"><h1 class="d">'+a.t+'</h1><img class="article-title-image" src="'+a.image+'" alt="'+a.imageAlt+'"></div>':'<h1 class="d">'+a.t+'</h1>';
   $("art").innerHTML='<div class="lab">Issue 01 · Story 0'+(i+1)+' of 0'+A.length+'</div>'+heading+'<p class="dek">'+a.d+'</p>'+note+body+quote;
+  highlightTerms($("art"));
   var p=$("prev"),n=$("next");
   p.textContent=i?"← "+A[i-1].t:"← All stories";p.href=i?"#article-"+i:"#issue";
   n.textContent=i<A.length-1?A[i+1].t+" →":"All stories →";n.href=i<A.length-1?"#article-"+(i+2):"#issue";
