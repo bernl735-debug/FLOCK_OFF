@@ -67,6 +67,11 @@ section{padding:7vw 5vw;border-top:2px solid var(--line)}
 .row-has-image:hover,.row-has-image:focus-visible{z-index:2}
 .row-preview-image{position:absolute;top:50%;right:180px;width:200px;height:200px;object-fit:cover;border:2px solid var(--red);opacity:0;pointer-events:none;transform:translateY(-50%) scale(.92);transition:opacity .2s ease,transform .2s ease}
 .row-has-image:hover .row-preview-image,.row-has-image:focus-visible .row-preview-image{opacity:1;transform:translateY(-50%) scale(1)}
+.row-collage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.row-collage img{position:absolute;width:clamp(64px,7vw,92px);height:clamp(64px,7vw,92px);object-fit:cover;border:5px solid var(--red);opacity:0;transform:scale(.82);transition:opacity .2s ease,transform .28s ease}
+.row-collage img.is-visible{opacity:1;transform:scale(1.08)}
+.row-flock>div{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.row-collage img{transition:none}.row-flock:hover .row-collage img,.row-flock:focus-visible .row-collage img{opacity:1;transform:none}}
 .about p{max-width:36em;font-size:clamp(18px,2.2vw,26px);line-height:1.45}
 #about-copy{position:relative}
 #about-copy.is-typing #about-copy-full{visibility:hidden}
@@ -121,6 +126,10 @@ body.reading #home{display:none}body.reading #reader{display:block}
  .row-has-image h3{font-size:clamp(22px,7vw,32px)}
  .row-preview-image{position:static;width:60px;height:60px;opacity:1;transform:none}
  .row-has-image:hover .row-preview-image,.row-has-image:focus-visible .row-preview-image{opacity:1;transform:none}
+ .row-flock{grid-template-columns:34px minmax(0,1fr)}
+ .row-flock .row-collage{position:relative;grid-column:2;inset:auto;height:52px;margin-top:8px}
+ .row-flock .row-collage img{width:48px;height:48px;border-width:4px}
+ @media (prefers-reduced-motion:reduce){.row-flock .row-collage img{opacity:1;transform:none}}
  .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
  .issue h2,.about h2{font-size:clamp(44px,13vw,68px)}
  .about p{font-size:20px;line-height:1.6}
@@ -150,7 +159,7 @@ body.reading #home{display:none}body.reading #reader{display:block}
 <div class="hero-title-circle" aria-label="ICE enforcement through surveillance">
  <svg viewBox="0 0 420 420" role="img" aria-label="ICE enforcement through surveillance">
   <defs><path id="hero-circle-path" d="M210,210 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
-  <g class="circle-text"><text><textPath href="#hero-circle-path" startOffset="0%"><tspan class="keyword-highlight">ICE</tspan> ENFORCEMENT THROUGH <tspan class="keyword-highlight">SURVEILLANCE</tspan> · <tspan class="keyword-highlight">ICE</tspan> ENFORCEMENT THROUGH <tspan class="keyword-highlight">SURVEILLANCE</tspan> · </textPath></text></g>
+  <g class="circle-text"><text><textPath href="#hero-circle-path" startOffset="0%">ICE ENFORCEMENT THROUGH SURVEILLANCE · ICE ENFORCEMENT THROUGH SURVEILLANCE · </textPath></text></g>
  </svg>
  <span class="hero-viewfinder" data-side="left" aria-hidden="true"></span>
  <span class="hero-viewfinder" data-side="right" aria-hidden="true"></span>
@@ -340,7 +349,14 @@ function highlightTerms(root){
   node.parentNode.replaceChild(fragment,node);
  });
 }
-$("list").innerHTML=A.map(function(a,i){var previewImage=a.image?'<img class="row-preview-image" src="'+a.image+'" alt="">':"";return '<a class="row'+(a.image?' row-has-image':'')+'" href="#article-'+(i+1)+'"><span class="n">0'+(i+1)+'</span><div><h3 class="d">'+a.t+'</h3><small>'+a.d+'</small></div>'+previewImage+'<span class="go">Read →</span></a>'}).join("");
+var collageImages=A.filter(function(a){return a.image});
+$("list").innerHTML=A.map(function(a,i){
+ var isFlock=a.t==="#What_The_Flock";
+ var previewImage=a.image&&!isFlock?'<img class="row-preview-image" src="'+a.image+'" alt="">':"";
+ var collage=isFlock?'<span class="row-collage" aria-hidden="true">'+collageImages.map(function(image){return '<img src="'+image.image+'" alt="">'}).join("")+'</span>':"";
+ var rowClass="row"+(a.image&&!isFlock?" row-has-image":"")+(isFlock?" row-flock":"");
+ return '<a class="'+rowClass+'" href="#article-'+(i+1)+'"><span class="n">0'+(i+1)+'</span><div><h3 class="d">'+a.t+'</h3><small>'+a.d+'</small></div>'+previewImage+collage+'<span class="go">Read →</span></a>';
+}).join("");
 highlightTerms(document.body);
 
 var viewfinders=document.querySelectorAll(".hero-viewfinder"),reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -363,6 +379,41 @@ viewfinders.forEach(function(marker){
   },300+Math.random()*1300);
  })();
 });
+
+var flockRow=document.querySelector(".row-flock");
+if(flockRow){
+ var collage=flockRow.querySelector(".row-collage"),collageTiles=collage.querySelectorAll("img"),collageTimers=[],collageActive=false;
+ function positionCollageTile(tile,index){
+  var slotWidth=collage.clientWidth/collageTiles.length;
+  tile.style.left=(index*slotWidth+Math.random()*Math.max(0,slotWidth-tile.offsetWidth))+"px";
+  tile.style.top=Math.random()*Math.max(0,collage.clientHeight-tile.offsetHeight)+"px";
+ }
+ function flashCollageTile(tile,index){
+  if(!collageActive)return;
+  positionCollageTile(tile,index);
+  tile.classList.add("is-visible");
+  collageTimers[index]=setTimeout(function(){
+   tile.classList.remove("is-visible");
+   collageTimers[index]=setTimeout(function(){flashCollageTile(tile,index)},250+Math.random()*500);
+  },350+Math.random()*650);
+ }
+ function startCollage(){
+  if(reduceMotion||collageActive)return;
+  collageActive=true;
+  collageTiles.forEach(flashCollageTile);
+ }
+ function stopCollage(){
+  collageActive=false;
+  collageTimers.forEach(clearTimeout);
+  collageTiles.forEach(function(tile){tile.classList.remove("is-visible")});
+ }
+ collageTiles.forEach(positionCollageTile);
+ flockRow.addEventListener("pointerenter",startCollage);
+ flockRow.addEventListener("pointerleave",stopCollage);
+ flockRow.addEventListener("focusin",startCollage);
+ flockRow.addEventListener("focusout",function(event){if(!flockRow.contains(event.relatedTarget))stopCollage()});
+ if(matchMedia("(max-width:600px)").matches)startCollage();
+}
 
 var aboutCopy=$("about-copy"),aboutFull=$("about-copy-full"),aboutTyped=$("about-copy-typed");
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
