@@ -399,15 +399,22 @@ function initializeCollage(collage,hoverTarget,autoStart){
   if(!active)return;
   positionTile(tile,index);
   tile.classList.add("is-visible");
-  timers[index]=setTimeout(function(){
-   tile.classList.remove("is-visible");
-   timers[index]=setTimeout(function(){flashTile(tile,index)},250+Math.random()*500);
-  },350+Math.random()*650);
+  timers[index]=setTimeout(function(){hideTile(tile,index)},1100+Math.random()*900);
+ }
+ function hideTile(tile,index){
+  if(!active)return;
+  var visibleCount=Array.prototype.filter.call(tiles,function(item){return item.classList.contains("is-visible")}).length;
+  if(visibleCount<=1){
+   timers[index]=setTimeout(function(){hideTile(tile,index)},200);
+   return;
+  }
+  tile.classList.remove("is-visible");
+  timers[index]=setTimeout(function(){flashTile(tile,index)},200+Math.random()*450);
  }
  function start(){
   if(reduceMotion||active)return;
   active=true;
-  tiles.forEach(flashTile);
+  tiles.forEach(function(tile,index){timers[index]=setTimeout(function(){flashTile(tile,index)},index*250+Math.random()*250)});
  }
  function stop(){
   active=false;
