@@ -70,12 +70,12 @@ section{padding:7vw 5vw;border-top:2px solid var(--line)}
 .row-preview-image{position:absolute;top:50%;right:180px;width:200px;height:200px;object-fit:cover;border:2px solid var(--red);opacity:0;pointer-events:none;transform:translateY(-50%) scale(.92);transition:opacity .2s ease,transform .2s ease}
 .row-has-image:hover .row-preview-image,.row-has-image:focus-visible .row-preview-image{opacity:1;transform:translateY(-50%) scale(1)}
 .row-collage{position:absolute;inset:0;z-index:1;pointer-events:none}
-.article-collage{position:relative;width:100%;height:clamp(230px,40vw,400px);margin:30px 0;overflow:hidden;border:2px solid var(--ink);background:#f3f3f3;pointer-events:none}
-.row-collage img,.article-collage img{position:absolute;width:clamp(64px,7vw,92px);height:clamp(64px,7vw,92px);object-fit:cover;border:5px solid var(--red);opacity:0;transform:scale(.82);transition:opacity .2s ease,transform .28s ease}
-.article-collage img{width:clamp(80px,13vw,140px);height:clamp(80px,13vw,140px)}
-.row-collage img.is-visible,.article-collage img.is-visible{opacity:1;transform:scale(1.08)}
+.article-image-field{position:relative;height:clamp(360px,70vh,620px);margin:30px 0;overflow:visible;pointer-events:none}
+.row-collage img,.article-image-field img{position:absolute;width:clamp(64px,7vw,92px);height:clamp(64px,7vw,92px);object-fit:cover;border:5px solid var(--red);opacity:0;transform:scale(.82);transition:opacity .2s ease,transform .28s ease}
+.article-image-field img{width:clamp(100px,13vw,170px);height:clamp(100px,13vw,170px)}
+.row-collage img.is-visible,.article-image-field img.is-visible{opacity:1;transform:scale(1.08)}
 .row-flock>div{position:relative;z-index:2}
-@media (prefers-reduced-motion:reduce){.row-collage img,.article-collage img{transition:none}.row-flock:hover .row-collage img,.row-flock:focus-visible .row-collage img,.article-collage img{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.row-collage img,.article-image-field img{transition:none}.row-flock:hover .row-collage img,.row-flock:focus-visible .row-collage img,.article-image-field img{opacity:1;transform:none}}
 .about p{max-width:36em;font-size:clamp(18px,2.2vw,26px);line-height:1.45}
 #about-copy{position:relative}
 #about-copy.is-typing #about-copy-full{visibility:hidden}
@@ -88,6 +88,7 @@ body.reading #home{display:none}body.reading #reader{display:block}
 .art h1{font-size:clamp(52px,11vw,130px);margin:10px 0 24px}
 .title-row{display:flex;align-items:flex-end;gap:24px;margin:10px 0 24px}
 .title-row h1{margin:0}
+.art h1.chapter-three-title{font-size:clamp(30px,5vw,56px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.03em}
 .article-title-image{width:clamp(150px,24vw,220px);height:clamp(150px,24vw,220px);object-fit:cover;flex:0 0 auto;border:2px solid var(--red)}
 .dek{font-size:clamp(20px,2.6vw,28px);line-height:1.4;font-weight:600;border-left:6px solid var(--red);padding-left:18px;margin:0 0 30px}
 .art p{margin:0 0 1.2em}
@@ -134,9 +135,10 @@ body.reading #home{display:none}body.reading #reader{display:block}
  .row-flock .row-collage{position:relative;grid-column:2;inset:auto;height:68px;margin-top:8px}
  .row-flock .row-collage img{width:clamp(44px,15vw,58px);height:clamp(44px,15vw,58px);border-width:4px}
  .row-flock .row-collage img.is-visible{transform:scale(1.02)}
- .article-collage{height:clamp(220px,70vw,300px);margin:24px 0}
- .article-collage img{width:clamp(50px,18vw,72px);height:clamp(50px,18vw,72px);border-width:4px}
- .article-collage img.is-visible{transform:scale(1.02)}
+ .article-image-field{height:clamp(360px,75vh,680px);margin:24px 0}
+ .article-image-field img{width:clamp(64px,21vw,96px);height:clamp(64px,21vw,96px);border-width:4px}
+ .article-image-field img.is-visible{transform:scale(1.02)}
+ .art h1.chapter-three-title{font-size:clamp(22px,7vw,36px)}
  @media (prefers-reduced-motion:reduce){.row-flock .row-collage img{opacity:1;transform:none}}
  .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
  .issue h2,.about h2{font-size:clamp(44px,13vw,68px)}
@@ -358,6 +360,7 @@ function highlightTerms(root){
  });
 }
 var collageImages=A.filter(function(a){return a.image});
+var flockImages=["../Replace01.jpeg","../replace02.jpeg","../replace03.jpeg","../replace04.jpeg","../replace05.jpeg"];
 $("list").innerHTML=A.map(function(a,i){
  var isFlock=a.t==="#What_The_Flock";
  var previewImage=a.image&&!isFlock?'<img class="row-preview-image" src="'+a.image+'" alt="">':"";
@@ -389,10 +392,22 @@ viewfinders.forEach(function(marker){
 });
 
 function initializeCollage(collage,hoverTarget,autoStart){
- var tiles=collage.querySelectorAll("img"),timers=[],active=false;
+ var tiles=collage.querySelectorAll("img"),timers=[],active=false,isFullBleed=collage.classList.contains("article-image-field");
+ function fitFullBleed(){
+  var pageWidth=document.documentElement.clientWidth,halfWidth=pageWidth/2;
+  collage.style.width=pageWidth+"px";
+  collage.style.marginLeft="calc(50% - "+halfWidth+"px)";
+  collage.style.marginRight="calc(50% - "+halfWidth+"px)";
+  tiles.forEach(positionTile);
+ }
  function positionTile(tile,index){
-  var slotWidth=collage.clientWidth/tiles.length;
-  tile.style.left=(index*slotWidth+Math.random()*Math.max(0,slotWidth-tile.offsetWidth))+"px";
+  if(collage.classList.contains("article-image-field")){
+   var inset=tile.offsetWidth*.04;
+   tile.style.left=(inset+Math.random()*Math.max(0,collage.clientWidth-tile.offsetWidth-inset*2))+"px";
+  }else{
+   var slotWidth=collage.clientWidth/tiles.length;
+   tile.style.left=(index*slotWidth+Math.random()*Math.max(0,slotWidth-tile.offsetWidth))+"px";
+  }
   tile.style.top=Math.random()*Math.max(0,collage.clientHeight-tile.offsetHeight)+"px";
  }
  function flashTile(tile,index){
@@ -414,7 +429,8 @@ function initializeCollage(collage,hoverTarget,autoStart){
  function start(){
   if(reduceMotion||active)return;
   active=true;
-  tiles.forEach(function(tile,index){timers[index]=setTimeout(function(){flashTile(tile,index)},index*250+Math.random()*250)});
+  if(tiles.length)flashTile(tiles[0],0);
+  tiles.forEach(function(tile,index){if(index)timers[index]=setTimeout(function(){flashTile(tile,index)},index*250+Math.random()*250)});
  }
  function stop(){
   active=false;
@@ -422,6 +438,7 @@ function initializeCollage(collage,hoverTarget,autoStart){
   tiles.forEach(function(tile){tile.classList.remove("is-visible")});
  }
  tiles.forEach(positionTile);
+ if(isFullBleed){fitFullBleed();window.addEventListener("resize",fitFullBleed)}
  if(hoverTarget){
   hoverTarget.addEventListener("pointerenter",start);
   hoverTarget.addEventListener("pointerleave",stop);
@@ -429,7 +446,7 @@ function initializeCollage(collage,hoverTarget,autoStart){
   hoverTarget.addEventListener("focusout",function(event){if(!hoverTarget.contains(event.relatedTarget))stop()});
  }
  if(autoStart||(hoverTarget&&matchMedia("(max-width:600px)").matches))start();
- return stop;
+ return function(){stop();if(isFullBleed)window.removeEventListener("resize",fitFullBleed)};
 }
 var flockRow=document.querySelector(".row-flock");
 if(flockRow)initializeCollage(flockRow.querySelector(".row-collage"),flockRow,false);
@@ -469,7 +486,7 @@ function route(){
   var i=+m[1]-1,a=A[i];document.body.classList.add("reading");
   var note=a.placeholder===false?"":'<div class="note">Placeholder copy</div>';
   var quote=a.placeholder===false?'<div class="pq">'+a.q+'</div>':'';
-  var body=i===2?'<div class="article-collage" role="img" aria-label="Animated collage of all chapter images">'+collageImages.map(function(image){return '<img src="'+image.image+'" alt="">'}).join("")+'</div>':a.b.map(function(text,index){
+  var body=i===2?'<div class="article-image-field" role="img" aria-label="Animated collage of all chapter images">'+flockImages.map(function(image){return '<img src="'+image+'" alt="">'}).join("")+'</div>':a.b.map(function(text,index){
    var label=text.match(/^((?:Q(?:[:.]?)|CJ:))\s*/);
    if(label){
     var rest=text.slice(label[0].length);
@@ -479,11 +496,11 @@ function route(){
    return "<p>"+text+"</p>";
   }).join("");
   document.body.classList.toggle("interview",i===3);
-  var heading=a.image?'<div class="title-row"><h1 class="d">'+a.t+'</h1><img class="article-title-image" src="'+a.image+'" alt="'+a.imageAlt+'"></div>':'<h1 class="d">'+a.t+'</h1>';
+  var heading=i===2?'<h1 class="d chapter-three-title">'+a.t+'</h1>':a.image?'<div class="title-row"><h1 class="d">'+a.t+'</h1><img class="article-title-image" src="'+a.image+'" alt="'+a.imageAlt+'"></div>':'<h1 class="d">'+a.t+'</h1>';
   $("art").innerHTML='<div class="lab">Issue 01 · Story 0'+(i+1)+' of 0'+A.length+'</div>'+heading+'<p class="dek">'+a.d+'</p>'+note+body+quote;
   highlightTerms($("art"));
-  var articleCollage=$("art").querySelector(".article-collage");
-  if(articleCollage)stopArticleCollage=initializeCollage(articleCollage,null,true);
+  var articleImageField=$("art").querySelector(".article-image-field");
+  if(articleImageField)stopArticleCollage=initializeCollage(articleImageField,null,true);
   var p=$("prev"),n=$("next");
   p.textContent=i?"← "+A[i-1].t:"← All stories";p.href=i?"#article-"+i:"#issue";
   n.textContent=i<A.length-1?A[i+1].t+" →":"All stories →";n.href=i<A.length-1?"#article-"+(i+2):"#issue";
